@@ -47,21 +47,55 @@ Four additions to Section 4 of the original PRD, to be resolved before geometric
 
 ### 3.1 ToF-vs-specular-metal test (new, precedes all geometry work)
 
-Aluminum can surfaces are specular; time-of-flight sensors are calibrated against diffuse reflectance and can return noisy or invalid depth off shiny metal. Labeled cans are lower risk than bare metal since the label covers most of the body, but this must be verified, not assumed.
+**Question:** Can the VL53L5CX reliably measure the surface of a soda can?
 
-**Protocol:**
+#### The problem
 
-1. Fix distance and angle. Compare a labeled can (body center) against a matte diffuse control (painted cardboard) at the same distance.
-2. Log 50–100 samples of `target_status`, `range_sigma_mm`, and signal strength (`signal_per_spad_kcps`) for both.
-3. Repeat at 2–3 angles (0°, ±20°) and 2 distances (near/far end of planned operating range).
+The time-of-flight (ToF) sensor sends out infrared light and measures how long the light takes to return. It uses that measurement to estimate distance.
 
-**Decision gate:**
-
-| Result | Action |
+| Surface | What happens to the light |
 |---|---|
-| Sigma/validity comparable to control | Proceed with curvature/width features as planned |
-| Noisy but zones still valid | Downgrade curvature and w(y) to candidate-only; keep width/height from silhouette (zone validity), which is more robust to depth noise than derivative-based features |
-| Zones going invalid | Fallback ladder: increase integration time → reduce ranging frequency → move object closer → (MVP-scoped only) matte strip on test can centerline, documented as a limitation |
+| Matte surface (diffuse reflection) | Light scatters in several directions, including back toward the sensor. |
+| Shiny aluminum (specular reflection) | Light reflects more like a mirror. At some angles, it may reflect away from the sensor. |
+
+A can with a printed label may be easier to measure than bare aluminum, but we need to test that assumption before relying on it.
+
+#### The experiment
+
+Compare two objects:
+
+- **Experimental object:** a normal soda can with its printed label. Aim at the center of the can's body.
+- **Control object:** matte painted cardboard. This gives us a more predictable reflection to compare against.
+
+1. Fix the distance and angle. Measure each object separately without changing the sensor setup.
+2. Collect 50–100 readings per object at that distance and angle.
+3. Repeat at two or three angles: straight ahead (0°) and one or both angled positions (−20°, +20°).
+4. Repeat at two distances: the near and far ends of the planned operating range.
+5. Compare the readings from the can and the cardboard at matching distances and angles.
+
+#### What data are we collecting?
+
+Record these three sensor fields for both objects:
+
+| Sensor field | Plain English |
+|---|---|
+| `target_status` | Does the sensor consider the return valid? |
+| `range_sigma_mm` | What is the sensor's estimate of uncertainty in the distance measurement, in millimeters? |
+| `signal_per_spad_kcps` | How strong is the returned signal per light-detecting element? |
+
+#### Decision gate
+
+| Experimental result | What we do next |
+|---|---|
+| The can's measurement uncertainty (sigma) and valid readings are comparable to the cardboard's. | Continue developing curvature and width measurements as planned. |
+| Can measurements are noisy, but the sensor zones still report valid returns. | Treat curvature and width variation across the can's height (`w(y)`) as optional candidate features. Keep estimating width and height from the object's outline using valid sensor zones. |
+| Sensor zones report invalid returns from the can. | Try these adjustments in order: increase integration time (let the sensor collect light for longer) → reduce ranging frequency (take readings less often) → move the object closer → for the MVP only, add a matte strip along the center of the can and document this limitation. |
+
+#### Why this comes first
+
+The robot needs reliable distance measurements before it can use geometry to classify an object as a can. If the sensor cannot measure the surface reliably, calculations of width, height and curvature may be unreliable too.
+
+**Goal:** Validate the sensor before investing time in the geometric classification algorithm.
 
 ### 3.2 Zone-to-real-world-units conversion (missing from original spec)
 
