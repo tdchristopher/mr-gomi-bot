@@ -1,6 +1,6 @@
 # Mr. Gomi Bot
 
-Embedded robotics project for the RSSC Clean the Room contest. The first milestone is a stationary ESP32 perception prototype that detects soda cans and classifies their color.
+Embedded robotics project for the RSSC Clean the Room contest. The Phase 1 milestone is a stationary ESP32 perception prototype that detects soda cans and classifies their color.
 
 [Requirements](docs/PRD_v2.md) · [Architecture](docs/architecture.md) · [Hardware](hardware/BOM.md) · [Datasheets](hardware/datasheets/README.md)
 
@@ -21,14 +21,14 @@ cd mr-gomi-bot
 bash hardware/datasheets/download.sh
 ```
 
-The firmware toolchain and exact development board are not yet finalized.
+Start with [Phase 0 — electronics validation](hardware/phase-0-electronics.md). The firmware toolchain and exact development board are not yet finalized.
 
 ## Repository Layout
 
 | Directory | Purpose |
 |---|---|
 | [`docs/`](docs/) | [Requirements](docs/PRD_v2.md), [architecture](docs/architecture.md), and [open decisions](docs/decisions.md) |
-| [`hardware/`](hardware/) | [Bill of materials](hardware/BOM.md) and [datasheets](hardware/datasheets/README.md) |
+| [`hardware/`](hardware/) | [Bill of materials](hardware/BOM.md), [datasheets](hardware/datasheets/README.md), and [electronics validation](hardware/phase-0-electronics.md) |
 | [`firmware/`](firmware/) | ESP32 firmware and bring-up |
 | [`tests/`](tests/) | Validation and acceptance testing |
 

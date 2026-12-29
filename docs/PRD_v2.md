@@ -6,6 +6,14 @@
 
 ---
 
+## 0. Phase 0 — Electronics & Hardware Validation (added 2026-12-28)
+
+Before integrated perception development, validate the electronics: LED current and resistor calculations, I²C electrical configuration and address conflicts, voltage/power compatibility, exact part datasheets and physical measurements.
+
+The [Phase 0 requirements](../hardware/phase-0-electronics.md) and [bench acceptance checklist](../tests/phase-0-electronics.md) define HW-01 through HW-04 and the hardware readiness gate. The fixed 220–330 Ω resistor suggestion from PRD v1 is superseded by individually calculated and measured LED channel resistors. The provisional RGB LED is Kingbright WP154A4SUREQBFZGC. Phase 1 classification scope and the ≥70% independent acceptance target are unchanged.
+
+---
+
 ## 1. Scope & Priority Triage
 
 Not every gap identified in review carries the same urgency. Items are grouped by what they block.
