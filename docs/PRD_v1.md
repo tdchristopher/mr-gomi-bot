@@ -569,7 +569,7 @@ A feature that cannot be measured reliably may be simplified or removed from the
 
 ## Appendix B — MVP Hardware Purchase List
 
-See [`BOM.md`](BOM.md).
+See the [hardware bill of materials](../hardware/BOM.md).
 
 ---
 

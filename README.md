@@ -1,59 +1,41 @@
-# Clean the Room Robot
+# Mr. Gomi Bot
 
-An ESP32-based robot for the RSSC **"Clean the Room"** contest: find soda cans, identify their color (red / green / blue), and get them into the trash.
+Embedded robotics project for the RSSC Clean the Room contest. The first milestone is a stationary ESP32 perception prototype that detects soda cans and classifies their color.
 
-The first milestone isolates **perception**: a stationary rig that decides whether an object is a can — and what color it is — using a color sensor plus physics- and calculus-based reasoning over a time-of-flight depth grid.
+[Requirements](docs/PRD_v2.md) · [Architecture](docs/architecture.md) · [Hardware](hardware/BOM.md) · [Datasheets](hardware/datasheets/README.md)
 
-| Milestone | Date |
+## Overview
+
+- **Controller:** ESP32
+- **Perception:** VL53L5CX depth sensor and TCS34725 color sensor
+- **Output:** CAN / NOT CAN / UNKNOWN, color, and LED status
+- **MVP acceptance goal:** ≥70% classification accuracy on an independent, balanced test set
+
+## Development Setup
+
+Clone the repository and retrieve the manufacturer datasheets:
+
+```bash
+git clone https://github.com/tdchristopher/mr-gomi-bot.git
+cd mr-gomi-bot
+bash hardware/datasheets/download.sh
+```
+
+The firmware toolchain and exact development board are not yet finalized.
+
+## Repository Layout
+
+| Directory | Purpose |
 |---|---|
-| Phase 1 — Perception MVP gate | October 20–21, 2026 |
-| Competition | November 8, 2026 |
-
-## How it works
-
-```text
-            OBJECT
-         ┌────┴────┐
-     TCS34725   VL53L5CX (8×8 ToF)
-      R/G/B/C     d(x,y)
-         └────┬────┘
-            ESP32
-   ┌──────────┴──────────┐
- color classifier   geometry pipeline
- RED/GREEN/BLUE/?   width · height · d(x) · d'(x) · d''(x) · w(y)
-                         ↓
-               CAN / NOT CAN / UNKNOWN
-                         ↓
-                 RGB + white LED · data log
-```
-
-Color and can-identity are separate problems — **color never decides whether something is a can.** The can classifier uses required conditions (width ∧ height ∧ cylinder), and returns **UNKNOWN** rather than guessing when a measurement isn't reliable.
-
-**MVP target:** ≥70% CAN / NOT-CAN accuracy on a balanced acceptance set of objects never used for tuning (UNKNOWN counts as wrong).
-
-## Repository layout
-
-```text
-README.md
-docs/
-  PRD_v1.md        original requirements
-  PRD_v2.md        review findings + contest rules
-  decisions.md     open decisions log
-  BOM.md           hardware bill of materials
-  original/        source PDFs
-```
-
-## Hardware
-
-ESP32 DevKit · TCS34725 color sensor · VL53L5CX 8×8 ToF sensor · common-cathode RGB LED · white LED · 220–330 Ω resistors · breadboard. Full list in [`docs/BOM.md`](docs/BOM.md).
-
-## Docs
-
-- [PRD v1 — original requirements](docs/PRD_v1.md)
-- [PRD v2 — review findings + contest rules](docs/PRD_v2.md)
-- [Open decisions](docs/decisions.md)
-- [Bill of materials](docs/BOM.md)
+| [`docs/`](docs/) | [Requirements](docs/PRD_v2.md), [architecture](docs/architecture.md), and [open decisions](docs/decisions.md) |
+| [`hardware/`](hardware/) | [Bill of materials](hardware/BOM.md) and [datasheets](hardware/datasheets/README.md) |
+| [`firmware/`](firmware/) | ESP32 firmware and bring-up |
+| [`tests/`](tests/) | Validation and acceptance testing |
 
 ## Status
 
-Work in progress.
+Design / prototype planning. See the [open decisions](docs/decisions.md) for the next validation gates.
+
+## License
+
+[MIT](LICENSE)

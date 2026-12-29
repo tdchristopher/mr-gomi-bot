@@ -1,0 +1,10 @@
+# Locally downloaded third-party manufacturer datasheets
+/hardware/datasheets/pdf/
+
+# Common embedded build and editor artifacts
+/.pio/
+/build/
+/firmware/.pio/
+/firmware/build/
+__pycache__/
+.DS_Store

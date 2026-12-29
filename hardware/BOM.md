@@ -21,3 +21,7 @@ From PRD v1 Appendix B. Budget prices are planning estimates (as of 2026-09-15) 
 4. Confirm the RGB LED is **common cathode**.
 5. Confirm the ESP32's USB connector (USB-C or Micro-USB) before buying a cable.
 6. Don't buy chassis/motors for the October MVP unless needed separately for Phase 2.
+
+## Datasheets
+
+See [manufacturer datasheets and part-number tracking](datasheets/README.md).
