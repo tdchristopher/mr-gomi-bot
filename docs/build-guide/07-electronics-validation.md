@@ -2,7 +2,7 @@
 
 **Time:** 1–2 blocks (plus any rework) · **Prerequisite:** Labs 01–06 · **Goal:** prove Phase 0 with measured results, not just a successful upload.
 
-[Previous: integrate sensors](06-integrate-sensors.md) · [Learning path](README.md)
+[Previous: integrate sensors](06-integrate-sensors.md) · [Learning path](README.md) · [Next: validate depth](08-validate-depth.md)
 
 ## Why this matters
 
@@ -34,4 +34,4 @@ Integrated sensor rig, approved LED circuits, multimeter, chosen supply and [ben
 
 - [ ] HW-01, HW-02, HW-03 and HW-04 each pass with actual bench evidence. The repository records the firmware revision, exact hardware, observations and any limitations. Update the open decisions only when the evidence is recorded.
 
-**Next:** Begin the Phase 1 [perception experiments](../PRD_v2.md#3-perception--measurement-design-updates) on the validated rig. The ≥70% independent acceptance test is still ahead.
+**Next:** Start [Lab 08 — validate depth on shiny cans](08-validate-depth.md) on the validated rig. The ≥70% independent acceptance test is still ahead.
