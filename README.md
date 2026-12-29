@@ -2,7 +2,7 @@
 
 Embedded robotics project for the RSSC Clean the Room contest. The Phase 1 milestone is a stationary ESP32 perception prototype that detects soda cans and classifies their color.
 
-[Requirements](docs/PRD_v2.md) · [Architecture](docs/architecture.md) · [Hardware](hardware/BOM.md) · [Datasheets](hardware/datasheets/README.md)
+[Build guide](docs/build-guide/README.md) · [Requirements](docs/PRD_v2.md) · [Architecture](docs/architecture.md) · [Hardware](hardware/BOM.md) · [Datasheets](hardware/datasheets/README.md)
 
 ## Overview
 
@@ -21,7 +21,7 @@ cd mr-gomi-bot
 bash hardware/datasheets/download.sh
 ```
 
-Start with [Phase 0 — electronics validation](hardware/phase-0-electronics.md). The firmware toolchain and exact development board are not yet finalized.
+Start with the [step-by-step build guide](docs/build-guide/README.md) and the [Phase 0 requirements](hardware/phase-0-electronics.md). The firmware toolchain and exact development board are not yet finalized.
 
 ## Repository Layout
 
